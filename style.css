@@ -1,0 +1,52 @@
+:root{
+  --bg:#faf6ef; --surface:#fffdf8; --ink:#2e2a24; --muted:#7a7264;
+  --accent:#8a6d3b; --accent2:#b98a44; --sage:#6f8f6a; --rose:#b45a4d;
+  --line:#e7ddcb; --radius:14px; --shadow:0 2px 10px rgba(90,70,30,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-weight:600;margin:.2em 0}
+button,input,select,textarea{font:inherit}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(120deg,#f5ecd9,#efe3c8);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+.brand h1{font-size:26px;margin:0}
+.brand p{margin:0;color:var(--muted);font-size:14px}
+.demo-badge{background:#fff;border:1px dashed var(--accent2);color:var(--accent);padding:6px 10px;border-radius:999px;font-size:12px}
+.tabs{display:flex;gap:8px;padding:12px 16px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:5}
+.tab{border:1px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:999px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.count{background:var(--rose);color:#fff;border-radius:999px;padding:1px 7px;font-size:12px}
+main{max-width:920px;margin:0 auto;padding:8px 16px 30px}
+.panel{display:none}
+.panel.active{display:block}
+.panel-head p{color:var(--muted);margin-top:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:14px 0}
+.toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.switch-label{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:15px}
+input[type=text],textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:6px 0}
+.toolbar select{width:auto}
+.btn{border:1px solid var(--accent2);background:#fff;color:var(--accent);padding:9px 16px;border-radius:10px;cursor:pointer;margin-top:8px}
+.btn.primary{background:var(--accent);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.request-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:12px 0}
+.request-card.urgent{border-left:6px solid var(--rose)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.chip{padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:#f7f1e2}
+.chip.urgent{background:#fbe9e6;color:var(--rose);border-color:#efc4bc;font-weight:bold}
+.chip.sent{background:#e9f2e7;color:var(--sage);border-color:#c9ddc4}
+.req-text{font-size:17px;line-height:1.5;margin:10px 0}
+.draft-box{background:#f7f1e2;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;line-height:1.55;white-space:pre-wrap}
+.draft-box textarea{border:none;background:transparent;padding:0;margin:0;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.schedule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.role-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.role-card h3{margin-top:0}
+.alert{padding:10px 14px;border-radius:10px;margin:8px 0;font-size:15px}
+.alert.warn{background:#fbe9e6;border:1px solid #efc4bc;color:#8c3a2f}
+.alert.ok{background:#e9f2e7;border:1px solid #c9ddc4;color:#3f5c3a}
+.followup{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:10px 0;box-shadow:var(--shadow)}
+.followup.done{opacity:.55;text-decoration:line-through}
+.responsible ul{line-height:1.6;padding-left:20px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:560px){.brand h1{font-size:21px}.followup{flex-direction:column;align-items:flex-start}}
