@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShepherdDesk — AI Ministry Operations Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">✦</div>
+    <div>
+      <h1>ShepherdDesk</h1>
+      <p>AI ministry operations assistant for small churches</p>
+    </div>
+  </div>
+  <span class="demo-badge">Demo data — synthetic, no real people</span>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="inbox" role="tab">🕊 Prayer Inbox</button>
+  <button class="tab" data-tab="scheduler" role="tab">🤝 Volunteers</button>
+  <button class="tab" data-tab="announce" role="tab">📣 Announcements</button>
+  <button class="tab" data-tab="followups" role="tab">🌿 Follow-ups <span class="count" id="followup-count">0</span></button>
+</nav>
+
+<main>
+  <!-- INBOX -->
+  <section id="tab-inbox" class="panel active">
+    <div class="panel-head">
+      <h2>Prayer request inbox</h2>
+      <p>AI triages each request and drafts a caring reply. <strong>A human always approves before anything is sent.</strong></p>
+    </div>
+    <div class="toolbar">
+      <label class="switch-label">
+        <input type="checkbox" id="anon-toggle">
+        <span>Hide names (pastor privacy view)</span>
+      </label>
+      <select id="filter-cat" aria-label="Filter by category">
+        <option value="all">All categories</option>
+        <option value="health">Health</option>
+        <option value="family">Family</option>
+        <option value="grief">Grief</option>
+        <option value="gratitude">Gratitude</option>
+        <option value="guidance">Guidance</option>
+      </select>
+    </div>
+    <form id="new-request" class="card">
+      <h3>Add a prayer request (demo)</h3>
+      <input type="text" id="nr-name" placeholder="Name (optional)" maxlength="60">
+      <textarea id="nr-text" placeholder="Prayer request…" rows="2" required maxlength="500"></textarea>
+      <label class="switch-label"><input type="checkbox" id="nr-anon"> <span>Submit anonymously</span></label>
+      <button type="submit" class="btn primary">Triage with AI</button>
+    </form>
+    <div id="inbox-list"></div>
+  </section>
+
+  <!-- SCHEDULER -->
+  <section id="tab-scheduler" class="panel">
+    <div class="panel-head">
+      <h2>Sunday volunteer scheduler</h2>
+      <p>Assign volunteers to roles. ShepherdDesk flags double-bookings and unfilled roles instantly.</p>
+    </div>
+    <div id="schedule-grid" class="schedule-grid"></div>
+    <div id="schedule-alerts"></div>
+    <button class="btn" id="auto-assign">✨ Auto-assign available volunteers</button>
+  </section>
+
+  <!-- ANNOUNCEMENTS -->
+  <section id="tab-announce" class="panel">
+    <div class="panel-head">
+      <h2>Announcement composer</h2>
+      <p>Paste rough bullet points; ShepherdDesk drafts a warm bulletin announcement for your review.</p>
+    </div>
+    <div class="card">
+      <label for="ann-input">Bullet points (one per line)</label>
+      <textarea id="ann-input" rows="5">Community lunch after service this Sunday
+Bring a dish to share if you can
+Newcomers especially welcome
+Sign-up sheet at the welcome desk</textarea>
+      <label for="ann-tone">Tone</label>
+      <select id="ann-tone">
+        <option value="warm">Warm &amp; welcoming</option>
+        <option value="joyful">Joyful &amp; celebratory</option>
+        <option value="gentle">Gentle &amp; reflective</option>
+        <option value="concise">Short &amp; clear</option>
+      </select>
+      <button class="btn primary" id="ann-generate">Draft announcement</button>
+      <div id="ann-output" class="draft-box" hidden></div>
+      <button class="btn" id="ann-copy" hidden>Copy draft</button>
+    </div>
+  </section>
+
+  <!-- FOLLOW-UPS -->
+  <section id="tab-followups" class="panel">
+    <div class="panel-head">
+      <h2>Follow-up reminders</h2>
+      <p>Suggested pastoral follow-ups generated from triage. You decide who to contact and when.</p>
+    </div>
+    <div id="followup-list"></div>
+  </section>
+
+  <aside class="card responsible">
+    <h3>🛡 Responsible AI</h3>
+    <ul>
+      <li><strong>AI drafts, humans decide.</strong> No message is ever sent without a person approving it.</li>
+      <li><strong>Private data stays local.</strong> This demo runs entirely in your browser; nothing is uploaded.</li>
+      <li><strong>Anonymity is respected.</strong> Anonymous requests never show a name, even to staff views.</li>
+      <li><strong>AI supports care, it does not replace it.</strong> Urgent needs are flagged for a pastor, not answered by a bot.</li>
+    </ul>
+  </aside>
+</main>
+
+<footer>
+  <p>ShepherdDesk — built for the AI for Church Hackathon 2026 · All people and requests shown are synthetic demo data.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
